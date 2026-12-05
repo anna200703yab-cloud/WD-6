@@ -121,6 +121,6 @@ function updateActiveFilterBtn(activeBtn) {
     btnCompleted.classList.remove('active');
     btnUncompleted.classList.remove('active');
     activeBtn.classList.add('active');
-}ы
+}
 
 loadTasks();
