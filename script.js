@@ -15,14 +15,11 @@ function saveTasks() {
 
 function createTask(taskObj) {
     let li = document.createElement('li');
-
     let div = document.createElement('div');
     div.textContent = taskObj.text;
-    
     if (taskObj.completed) {
         div.classList.add('completed');
     }
-
     div.addEventListener('click', () => {
         div.classList.toggle('completed');
         taskObj.completed = !taskObj.completed;
@@ -31,16 +28,13 @@ function createTask(taskObj) {
             renderTasks();
         }
     });
-
     let del = document.createElement('button');
     del.textContent = 'Удалить';
-    
     del.addEventListener('click', () => {
         element.removeChild(li);
         tasks = tasks.filter(t => t !== taskObj);
         saveTasks();
     });
-
     li.appendChild(div);
     li.appendChild(del);
     element.appendChild(li);
@@ -48,27 +42,20 @@ function createTask(taskObj) {
 
 function addTask() {
     let taskText = text.value.trim();
-
     if (taskText === '') return;
-
     let newTask = {
         text: taskText,
         completed: false
     };
-
     tasks.push(newTask);           
     saveTasks();                   
-    
     renderTasks(); 
-
     text.value = "";
     text.focus();
 }
 
-
 function renderTasks() {
     element.innerHTML = ''; 
-
     tasks.forEach(task => {
         if (currentFilter === 'all') {
             createTask(task);
@@ -88,9 +75,7 @@ function loadTasks() {
     }
 }
 
-
 buttom.addEventListener('click', addTask);
-
 text.addEventListener('keypress', (event) => {
     if (event.key === 'Enter') {
         addTask();
@@ -114,7 +99,6 @@ btnUncompleted.addEventListener('click', () => {
     updateActiveFilterBtn(btnUncompleted);
     renderTasks();
 });
-
 
 function updateActiveFilterBtn(activeBtn) {
     btnAll.classList.remove('active');
